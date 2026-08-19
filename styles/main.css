@@ -135,12 +135,12 @@ a:hover { color: #5BBDB4; }
 }
 
 .nav__resume {
-  font-weight: 700; font-size: 12px; letter-spacing: .02em; color: var(--ink);
+  font-weight: 700; font-size: 12px; letter-spacing: .02em; color: #FFFCF0;
   border: 2px solid var(--line); padding: 8px 16px;
-  background: var(--panel); box-shadow: 3px 3px 0 var(--shadow);
+  background: var(--accent2); box-shadow: 3px 3px 0 var(--shadow);
   display: flex; align-items: center; gap: 6px;
 }
-.nav__resume:hover { color: var(--ink); }
+.nav__resume:hover { color: #FFFCF0; }
 
 .nav__burger { display: none; }
 
