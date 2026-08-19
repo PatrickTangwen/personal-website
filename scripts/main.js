@@ -60,8 +60,8 @@
   };
 
   var LINKS = {
-    email: 'wenhua.tang@yale.edu',
-    wechat: 'WenhuaTang',
+    email: 'wtangshun2002@gmail.com',
+    wechat: 'ptkoi_Augni9',
     github: 'https://github.com/PatrickTangwen',
     githubLabel: '@PatrickTangwen',
     linkedin: 'https://linkedin.com/in/wenhua-tang',
