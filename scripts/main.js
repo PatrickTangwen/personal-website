@@ -18,8 +18,8 @@
         statusHint: 'Jump to contact'
       },
       about: {
-        kicker: 'PROFILE',
-        intro: "Hello! I'm Wenhua, a graduate student in Biostatistics & Data Science at Yale University with a B.S. in Data Science from UC San Diego. I build AI-powered products end to end, from full-stack web applications to agentic systems using Agents and RAG. I enjoy taking ideas from zero to a shipped product.",
+        kicker: 'ABOUT ME',
+        intro: "Hello! I'm Wenhua, a graduate student in Biostatistics at Yale University with a B.S. in Data Science from UC San Diego. I build AI-powered products end to end, from full-stack web applications to agentic systems using Agents and RAG. I enjoy taking ideas from zero to a shipped product.",
         eduTitle: 'EDUCATION', expTitle: 'EXPERIENCE', skillsTitle: 'TECHNICAL SKILLS'
       },
       projects: { title: 'SELECTED PROJECTS', readMore: 'READ MORE' },
@@ -237,11 +237,11 @@
   var EDUCATION = {
     en: [
       {
-        date: 'AUG 2025 – MAY 2027 (EXPECTED)', degree: 'M.S. · Biostatistics Data Science',
+        date: 'AUG 2025 – MAY 2027 (EXPECTED)', degree: 'M.S Biostatistics',
         school: 'Yale University · New Haven, CT'
       },
       {
-        date: 'SEP 2021 – DEC 2024', degree: 'B.S. · Data Science',
+        date: 'SEP 2021 – DEC 2024', degree: 'B.S Data Science',
         school: 'UC San Diego · La Jolla, CA'
       }
     ],

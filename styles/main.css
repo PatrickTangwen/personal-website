@@ -339,10 +339,11 @@ a:hover { color: #5BBDB4; }
 .rule-head__label { font-family: 'Archivo Black', sans-serif; font-size: 22px; color: var(--ink); font-weight: 700; }
 .rule-head__line { flex: 1; height: 3px; background: var(--line); }
 
-.about__intro { font-size: 18px; line-height: 1.72; color: var(--ink); margin: 0 0 46px; text-wrap: pretty; }
+.about__intro { font-size: 17px; line-height: 1.72; color: var(--ink); margin: 0 0 46px; text-wrap: pretty; }
 @media (max-width: 767px) {
-  /* fill lines to the right edge on narrow screens */
-  .about__intro { text-align: justify; text-wrap: wrap; }
+  /* CJK glyphs justify cleanly, so only Chinese fills to the right edge;
+     Latin text keeps natural word spacing */
+  [data-lang="zh"] .about__intro { text-align: justify; text-wrap: wrap; }
 }
 
 /* ---------- education ---------- */
