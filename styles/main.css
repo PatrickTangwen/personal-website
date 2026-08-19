@@ -340,6 +340,10 @@ a:hover { color: #5BBDB4; }
 .rule-head__line { flex: 1; height: 3px; background: var(--line); }
 
 .about__intro { font-size: 18px; line-height: 1.72; color: var(--ink); margin: 0 0 46px; text-wrap: pretty; }
+@media (max-width: 767px) {
+  /* fill lines to the right edge on narrow screens */
+  .about__intro { text-align: justify; text-wrap: wrap; }
+}
 
 /* ---------- education ---------- */
 .edu-grid { gap: 16px; margin-bottom: 54px; }
@@ -350,8 +354,7 @@ a:hover { color: #5BBDB4; }
 }
 .edu-card__date { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--accent); margin-bottom: 8px; font-weight: 700; }
 .edu-card__degree { font-weight: 700; font-size: 19px; color: var(--ink); }
-.edu-card__school { font-size: 14px; color: var(--muted); margin: 4px 0 12px; }
-.edu-card__courses { font-size: 13px; line-height: 1.55; color: var(--ink); margin: 0; text-wrap: pretty; }
+.edu-card__school { font-size: 14px; color: var(--muted); margin: 4px 0 0; }
 
 /* ---------- experience timeline ---------- */
 .exp-list { display: flex; flex-direction: column; gap: 16px; margin-bottom: 54px; }

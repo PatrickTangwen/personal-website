@@ -238,25 +238,21 @@
     en: [
       {
         date: 'AUG 2025 – MAY 2027 (EXPECTED)', degree: 'M.S. · Biostatistics Data Science',
-        school: 'Yale University · New Haven, CT',
-        courses: 'Regression Analysis · Probability & Mathematical Statistics · Clinical Databases & Ontologies · Distributed Systems'
+        school: 'Yale University · New Haven, CT'
       },
       {
         date: 'SEP 2021 – DEC 2024', degree: 'B.S. · Data Science',
-        school: 'UC San Diego · La Jolla, CA · GPA 3.854 / 4.0',
-        courses: 'Cloud Computing · Natural Language Processing · System Programming · Machine Learning · Representation Learning · Reinforcement Learning'
+        school: 'UC San Diego · La Jolla, CA'
       }
     ],
     zh: [
       {
         date: '2025年8月 – 2027年5月（预计）', degree: '生物统计与数据科学硕士',
-        school: '耶鲁大学 · 康涅狄格州纽黑文',
-        courses: '回归分析 · 概率论与数理统计 · 临床数据库与本体论 · 分布式系统'
+        school: '耶鲁大学 · 纽黑文'
       },
       {
         date: '2021年9月 – 2024年12月', degree: '数据科学学士',
-        school: '加利福尼亚大学圣迭戈分校 · 拉霍亚 · GPA 3.854 / 4.0',
-        courses: '云计算 · 自然语言处理 · 系统编程 · 机器学习 · 表征学习 · 强化学习'
+        school: '加州大学圣地亚哥分校 · 拉霍亚'
       }
     ]
   };
@@ -438,7 +434,6 @@
         '<div class="edu-card__date">' + ed.date + '</div>' +
         '<div class="edu-card__degree">' + ed.degree + '</div>' +
         '<div class="edu-card__school">' + ed.school + '</div>' +
-        '<p class="edu-card__courses">' + ed.courses + '</p>' +
       '</div>';
     }).join('');
     var exp = timeline().map(function (e, i) {
