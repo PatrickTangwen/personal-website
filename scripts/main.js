@@ -31,8 +31,7 @@
         { k: 'EDU', v: 'Yale MS Biostats | UCSD BS Data Science' },
         { k: 'ROLE', v: 'AI Engineer · Software Engineer' },
         { k: 'FOCUS', v: 'Agents · RAG · Full-Stack' }
-      ],
-      title: 'Wenhua Tang — AI Engineer & Software Developer'
+      ]
     },
     zh: {
       nav: { home: '首页', about: '简介', projects: '项目', resume: '简历' },
@@ -56,8 +55,7 @@
         { k: '教育', v: '耶鲁生物统计硕士 | UCSD 数据科学本科' },
         { k: '岗位', v: 'AI 工程师 · 软件工程师' },
         { k: '方向', v: 'Agents · RAG · 全栈开发' }
-      ],
-      title: '唐文华 — AI 工程师 & 软件开发'
+      ]
     }
   };
 
@@ -470,7 +468,7 @@
         '<p class="rise d2 about__intro">' + s.about.intro + '</p>' +
         '<div class="rise d2 rule-head"><span class="rule-head__label">' + s.about.eduTitle + '</span><span class="rule-head__line"></span></div>' +
         '<div class="grid2 edu-grid">' + edu + '</div>' +
-        '<div class="rise d2 rule-head"><span class="rule-head__label">' + s.about.expTitle + '</span><span class="rule-head__line"></span></div>' +
+        '<div id="sec-experience" class="rise d2 rule-head"><span class="rule-head__label">' + s.about.expTitle + '</span><span class="rule-head__line"></span></div>' +
         '<div class="exp-list">' + exp + '</div>' +
         '<div class="rise d2 rule-head"><span class="rule-head__label">' + s.about.skillsTitle + '</span><span class="rule-head__line"></span></div>' +
         '<div class="grid3">' + skills + '</div>' +
@@ -549,7 +547,7 @@
         '<div class="rise d1 detail__meta">' +
           '<span class="badge-no">' + e.no + '</span>' +
           '<span class="detail__date">' + e.date + '</span>' +
-          '<div class="navlink hovpop btn-back" data-action="back-about"><span class="btn-back__arrow">←</span>' + s.exp.back + '</div>' +
+          '<div class="navlink hovpop btn-back" data-action="back-experience"><span class="btn-back__arrow">←</span>' + s.exp.back + '</div>' +
         '</div>' +
         '<div class="rise d1 detail__title">' + e.role + '</div>' +
         '<div class="rise d2 detail__org"><span class="org-chip">' + e.org + '</span></div>' +
@@ -613,7 +611,6 @@
     app.innerHTML = navHtml() + content + footerHtml();
     document.documentElement.setAttribute('data-lang', state.lang);
     document.documentElement.setAttribute('lang', state.lang === 'zh' ? 'zh-CN' : 'en');
-    document.title = t().title;
     updateSpy();
     measureBoard();
   }
@@ -624,17 +621,31 @@
 
   /* ---------------- nav / scroll ---------------- */
 
+  // document-space Y via the offsetParent chain — unlike getBoundingClientRect,
+  // this ignores the transient translateY of the rise entrance animation
+  function docTop(el) {
+    var y = 0;
+    while (el) { y += el.offsetTop; el = el.offsetParent; }
+    return y;
+  }
+
   function scrollToSec(sec, smooth) {
     if (sec === 'connect') {
       var foot = document.getElementById('sec-connect');
-      if (foot) window.scrollTo({ top: foot.getBoundingClientRect().top + window.scrollY - 62, behavior: smooth ? 'smooth' : 'auto' });
+      if (foot) window.scrollTo({ top: docTop(foot) - 62, behavior: smooth ? 'smooth' : 'auto' });
       return;
     }
     var el = document.getElementById('sec-' + sec);
     if (!el) return;
-    var top = sec === 'home' ? 0 : el.getBoundingClientRect().top + window.scrollY - 62;
+    // bare in-section headings (experience) get extra headroom below the
+    // sticky nav on wide screens; section containers already carry their
+    // own top padding, and mobile keeps the default offset
+    var wide = window.matchMedia('(min-width: 768px)').matches;
+    var off = (sec === 'experience' && wide) ? 120 : 62;
+    var top = sec === 'home' ? 0 : docTop(el) - off;
     spyLock = Date.now() + 900;
-    state.section = sec;
+    // the experience block lives inside the about section for nav purposes
+    state.section = sec === 'experience' ? 'about' : sec;
     updateSpy();
     window.scrollTo({ top: Math.max(0, top), behavior: smooth ? 'smooth' : 'auto' });
   }
@@ -822,8 +833,8 @@
       location.hash = '#/experience/' + timeline()[Number(el.dataset.index)].slug;
     } else if (action === 'back-projects') {
       goSection('projects');
-    } else if (action === 'back-about') {
-      goSection('about');
+    } else if (action === 'back-experience') {
+      goSection('experience');
     } else if (action === 'copy-email') {
       copyEmail();
     } else if (action === 'copy-wechat') {
