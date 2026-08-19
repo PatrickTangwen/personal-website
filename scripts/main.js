@@ -406,7 +406,7 @@
     }).join('');
     return '' +
       '<div id="sec-home" class="hero padHero">' +
-        '<div class="hero__inner">' +
+        '<div class="hero__inner" id="hero-inner">' +
           '<div class="rise d2 hero__top">' +
             '<h1 class="hero__name">' + s.hero.name1 + sp + '<span>' + s.hero.name2 + '</span><span class="hero__name-dot">.</span></h1>' +
             '<div class="navlink hovtilt hero__status" data-action="go" data-sec="connect" title="' + s.hero.statusHint + '">' +
@@ -421,8 +421,8 @@
               '<div class="navlink hovpop btn-cta btn-cta--ghost" data-action="go" data-sec="connect">' + s.hero.cta2 + '</div>' +
             '</div>' +
           '</div>' +
+          boardHtml() +
         '</div>' +
-        boardHtml() +
       '</div>';
   }
 
@@ -698,17 +698,18 @@
 
   function measureBoard() {
     var row = document.getElementById('hero-specs');
-    var sec = document.getElementById('sec-home');
+    var inner = document.getElementById('hero-inner');
     var board = document.getElementById('hero-board');
-    if (!row || !sec || !board) return;
+    if (!row || !inner || !board) return;
     var maxRight = 0;
     for (var i = 0; i < row.children.length; i++) {
       var c = row.children[i];
       if (!c.offsetHeight) continue;
       maxRight = Math.max(maxRight, c.getBoundingClientRect().right);
     }
-    // board is absolute: right 46px, width 280px — left edge even when hidden
-    var boardLeft = sec.getBoundingClientRect().right - 46 - 280;
+    // board is absolute within the container: right 0, width 280px —
+    // its left edge is derivable even while hidden
+    var boardLeft = inner.getBoundingClientRect().right - 280;
     board.classList.toggle('is-hidden', maxRight + 24 >= boardLeft);
   }
 

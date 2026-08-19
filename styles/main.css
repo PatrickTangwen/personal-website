@@ -193,9 +193,15 @@ a:hover { color: #5BBDB4; }
   background-size: 26px 26px;
 }
 .hero__inner {
+  position: relative;
   max-width: 1180px; margin: 0 auto;
   display: flex; flex-direction: column; gap: 30px;
   padding: 14px 0 10px;
+}
+/* tighten the hero rhythm on wide screens */
+@media (min-width: 1024px) {
+  .padHero { padding: 44px 40px; }
+  .hero__inner { gap: 24px; padding: 8px 0 4px; }
 }
 .hero__top { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
 .hero__name {
@@ -238,7 +244,8 @@ a:hover { color: #5BBDB4; }
 .hero__body { display: flex; flex-direction: column; align-items: flex-start; gap: 26px; }
 .hero__bio {
   font-size: 17px; line-height: 1.62; margin: 0;
-  max-width: max(620px, min(880px, calc(100vw - 480px)));
+  /* cap against the container-anchored contact board (280px + 24px gap) */
+  max-width: max(620px, min(880px, calc(100% - 304px)));
   color: var(--ink); text-wrap: pretty;
   background: var(--bg); box-shadow: 0 0 0 8px var(--bg);
 }
@@ -257,7 +264,8 @@ a:hover { color: #5BBDB4; }
 
 /* ---------- hero contact board ---------- */
 .board {
-  position: absolute; right: 46px; top: 0; bottom: 0; width: 280px; z-index: 2;
+  /* anchored to the content container, not the viewport edge */
+  position: absolute; right: 0; top: 0; bottom: 0; width: 280px; z-index: 2;
   display: flex; flex-direction: column; justify-content: center;
 }
 .board.is-hidden { display: none; }
