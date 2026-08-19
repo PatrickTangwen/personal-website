@@ -237,11 +237,11 @@
   var EDUCATION = {
     en: [
       {
-        date: 'AUG 2025 – MAY 2027 (EXPECTED)', degree: 'M.S Biostatistics',
+        date: 'AUG 2025 – MAY 2027 (EXPECTED)', degree: 'M.S. Biostatistics',
         school: 'Yale University · New Haven, CT'
       },
       {
-        date: 'SEP 2021 – DEC 2024', degree: 'B.S Data Science',
+        date: 'SEP 2021 – DEC 2024', degree: 'B.S. Data Science',
         school: 'UC San Diego · La Jolla, CA'
       }
     ],
