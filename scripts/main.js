@@ -23,8 +23,8 @@
         eduTitle: 'EDUCATION', expTitle: 'EXPERIENCE', skillsTitle: 'TECHNICAL SKILLS'
       },
       projects: { title: 'SELECTED PROJECTS', readMore: 'READ MORE' },
-      detail: { back: 'BACK TO PROJECTS', overview: 'WHAT IT IS', stack: 'SYSTEM STACK', features: 'ENGINEERING HIGHLIGHTS' },
-      exp: { more: 'READ MORE', back: 'BACK TO EXPERIENCE', overview: 'ROLE OVERVIEW', highlights: 'ENGINEERING HIGHLIGHTS' },
+      detail: { back: 'BACK', overview: 'WHAT IT IS', stack: 'SYSTEM STACK', features: 'ENGINEERING HIGHLIGHTS' },
+      exp: { more: 'READ MORE', back: 'BACK', overview: 'ROLE OVERVIEW', highlights: 'ENGINEERING HIGHLIGHTS' },
       board: { title: 'CONTACT', email: 'Email' },
       footer: { slogan: 'Connect', copied: 'COPIED ✓' },
       specs: [
@@ -47,8 +47,8 @@
         eduTitle: '教育背景', expTitle: '工作经历', skillsTitle: '技术技能'
       },
       projects: { title: '项目经历', readMore: '查看详情' },
-      detail: { back: '返回项目列表', overview: '项目定位', stack: '系统技术栈', features: '工程亮点' },
-      exp: { more: '查看详情', back: '返回主页', overview: '经历概述', highlights: '工程工作' },
+      detail: { back: '返回', overview: '项目定位', stack: '系统技术栈', features: '工程亮点' },
+      exp: { more: '查看详情', back: '返回', overview: '经历概述', highlights: '工程工作' },
       board: { title: '联系方式', email: '邮箱' },
       footer: { slogan: '联系方式', copied: '已复制 ✓' },
       specs: [
